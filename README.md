@@ -1,6 +1,6 @@
 # Fantateam
 
-Gioco da live per 4 giocatori: si compra una squadra di 5 personaggi di Dragon Ball, si scommette sulle sfide degli altri e si vince il torneo. Gli scontri si combattono nel gioco di Dragon Ball (CPU contro CPU); questa pagina gestisce tutto il resto.
+Gioco da live per 4 giocatori: si compra una squadra di 5 personaggi di Dragon Ball, si scommette sulle sfide degli altri e si vince il torneo. Gli scontri si combattono nel gioco di Dragon Ball (CPU contro CPU); questa pagina gestisce tutto il resto e mostra un banner da mettere in sovrimpressione con OBS.
 
 Tutto sta in `index.html`: si apre con un doppio clic, anche senza internet.
 
@@ -23,6 +23,16 @@ A pari punti contano, in ordine: scontri diretti, differenza tra uccisioni e mor
 **Mercato.** Dopo il primo e il secondo turno esce una scheda uguale per tutti. Si può cedere un personaggio, recuperando il 50% di quanto pagato, per comprarne uno. Se più giocatori vogliono lo stesso, si va all'asta.
 
 Danari, punti, premi e lista dei personaggi si cambiano dalle impostazioni.
+
+## Banner per OBS
+
+La pagina ha i comandi dell'host sopra e l'anteprima del banner sotto. "Apri il banner per OBS" apre una seconda finestra con il solo banner, sempre allineata.
+
+1. In OBS aggiungi una Cattura finestra e scegli "Fantateam banner".
+2. Aggiungi alla cattura il filtro Chiave colore, con il colore scelto nelle impostazioni (magenta di serie).
+3. Mettila in basso, larga quanto lo schermo.
+
+Il banner mostra da solo: numeri del sorteggio, 4 personaggi della scheda, squadra dopo ogni acquisto, sfida 5 contro 5, mercato, asta e classifica. Con i pulsanti "Mostra squadra" si richiama una squadra in qualsiasi momento. La pagina dell'host deve restare aperta.
 
 ## Immagini dei personaggi
 
