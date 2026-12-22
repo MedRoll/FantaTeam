@@ -36,7 +36,7 @@ Il banner mostra da solo: numeri del sorteggio, 4 personaggi della scheda, squad
 
 ## Immagini dei personaggi
 
-Le immagini non sono in questo repository. Da Impostazioni, "Scegli la cartella" legge quelle sul proprio PC e il browser se le ricorda. I nomi dei file attesi sono quelli della tier list di TierMaker sui 161 personaggi (`goku-early.png`, `super-vegeta.png`); per un personaggio aggiunto a mano il file si chiama come lui.
+I 161 ritratti sono dentro `index.html`: il repository deve restare privato. Per sostituirli, da Impostazioni si sceglie una cartella con immagini dagli stessi nomi (`goku-early.png`, `super-vegeta.png`); per un personaggio aggiunto a mano il file si chiama come lui.
 
 ## Tasti rapidi
 
