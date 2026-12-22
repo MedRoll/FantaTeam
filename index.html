@@ -44,7 +44,7 @@ h1,h2,h3,p{margin:0}
 .roster li .v{font-weight:500;color:var(--mute);font-size:19px}
 .roster li.empty{color:#8795ad;font-weight:500}
 .roster li.act{background:var(--gold)}.roster li.act .v{color:var(--ink)}
-.roster li.dead span:first-child{text-decoration:line-through;text-decoration-thickness:3px;color:#77849c}
+.roster li.dead .cn>span{text-decoration:line-through;text-decoration-thickness:3px;color:#77849c}
 .nocam .roster li{font-size:26px}.nocam .roster li .v{font-size:23px}
 .nocam .plate{padding:12px 16px}.nocam .plate .nm,.nocam .plate .pt{font-size:28px}
 .coin{display:inline-flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}
@@ -96,6 +96,23 @@ button.card:disabled .nm,button.card:disabled .pr{opacity:.45}
 .opening .card:nth-child(2){animation-delay:.28s}.opening .card:nth-child(3){animation-delay:.56s}.opening .card:nth-child(4){animation-delay:.84s}
 @keyframes turn{from{transform:rotateY(90deg)}}
 
+/* con immagine: figura al centro delle linee, nome sotto */
+.pic{display:block;object-fit:contain;min-width:0;min-height:0}
+.card>.pic{flex:1;width:100%;padding:16px 12px 0}
+.card>.pic+.nm{flex:none;background:#fff;border-top:3px solid var(--ink);margin-top:10px;min-height:104px;padding:8px 10px;font-size:26px}
+.card>.pic+.nm.long{font-size:22px}
+.mk .card>.pic{padding-top:8px}.mk .card>.pic+.nm{min-height:62px;padding:2px 8px;font-size:20px;line-height:1.1}.mk .card>.pic+.nm.long{font-size:18px}
+button.card:disabled .pic{opacity:.45}
+.cn{display:flex;align-items:center;gap:9px;min-width:0;height:100%}
+.cn .pic{width:44px;height:38px;flex:none}
+.nocam .cn .pic{width:76px;height:70px}
+li.dead .pic{filter:grayscale(1);opacity:.5}
+.ko .nm:has(.pic){display:flex;align-items:center;justify-content:center;gap:16px;min-height:0;font-size:28px;padding:4px 12px}
+.ko .nm .pic{height:100%;width:120px;flex:none}
+.ko .nm .pic+span{background:#fff;padding:0 8px}
+.big .ko .nm:has(.pic){flex-direction:column;font-size:46px;padding:16px}
+.big .ko .nm .pic{flex:1;width:100%}
+
 /* preparazione */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .box{border:4px solid var(--ink);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
@@ -142,7 +159,8 @@ select,input[type=text],input[type=number],textarea{border:3px solid var(--ink);
 /* mercato */
 .mk .cards{flex:none;height:300px}
 .mk .card .nm{font-size:25px}.mk .card .nm.long{font-size:22px}.mk .card .pr{font-size:30px;padding:5px}
-.wish{display:grid;grid-template-columns:180px 1.3fr 1fr 130px;gap:12px;align-items:center;padding:9px 0;border-bottom:2px solid var(--tile)}
+.wish{display:grid;grid-template-columns:160px 1.12fr 1fr 122px;gap:12px;align-items:center;padding:9px 0;border-bottom:2px solid var(--tile)}
+.wish select{font-size:20px;padding:8px 4px}
 .wish.h{font-weight:700;color:var(--mute);padding:0}
 .wish .tag{overflow:hidden;text-overflow:ellipsis;font-size:23px;padding:5px 10px}
 .auc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
@@ -201,7 +219,9 @@ td.num,th.num{all:unset;display:table-cell;text-align:right;padding:4px 10px;bor
 <dialog id="dlg" aria-label="Impostazioni"></dialog>
 <div id="toast" role="status"></div>
 <script>
-const ROSTER="Mister Satan | 20\nFascia | 10\nNam | 30\nArale | 90\nDevilman | 90\nSauzer | 80\nKiki | 20\nNonno Gohan | 40\nGenio delle Tartarughe | 50\nYajirobei | 30\nRiff | 30\nYamcha | 60\nVidel | 20\nGreat Saiyaman 2 | 40\nSaibaman | 20\nSoldato di Freezer | 10\nBabidi | 10\nSpopovich | 40\nKyui | 40\nGuldo | 30\nPilaf Robot | 30\nPilaf Robot combinato | 60\nTao Pai Pai | 50\nTao Pai Pai Cyborg | 70\nGenerale Blue | 50\nGohan bambino | 60\nGoku bambino | 50\nPan | 60\nRadish | 80\nDodoria | 80\nPiccolo Daimao | 70\nGoten | 80\nTrunks bambino | 80\nCrilin | 90\nGarlic Junior | 60\nUb bambino | 90\nDottor Gelo (C20) | 90\nNappa | 90\nRecom | 130\nC13 | 160\nNail | 130\nTensing | 140\nTarles | 100\nDabura | 190\nC16 | 180\nRe Vegeta | 120\nGenio massima potenza | 100\nJunior (prima saga) | 100\nVegeta (saga Saiyan) | 130\nGoku (prima saga) | 110\nGoku (saga Namecc) | 150\nGoku Kaioken | 190\nBarter | 110\nJeeth | 110\nCapitano Ginew | 140\nZarbon | 100\nZarbon trasformato | 150\nC19 | 110\nDottor Willow | 170\nSuper Garlic Junior | 160\nLord Slug | 150\nZangya | 130\nTapion | 160\nGreat Saiyaman | 120\nKaiohshin | 130\nKaiohshin Kibith | 180\nFreezer prima forma | 120\nFreezer seconda forma | 150\nFreezer terza forma | 170\nCell prima forma | 160\nCell Junior | 180\nVegeta | 170\nTrunks (spada) | 160\nTrunks (armatura) | 170\nGohan ragazzo | 160\nGohan adulto | 170\nGohan del futuro | 160\nGoten Super Saiyan | 170\nTrunks bambino Super Saiyan | 170\nGotenks | 190\nGoku GT | 190\nRe Cold | 190\nC17 | 220\nNuova Shenron | 220\nJanemba | 240\nC18 | 200\nBojack | 220\nHildegarn | 250\nEis Shenron | 210\nJunior | 210\nPaikuhan | 270\nCooler | 240\nLord Slug gigante | 230\nFreezer forma finale | 230\nFreezer Cyborg | 260\nCell seconda forma | 210\nMajin Bu | 260\nMajin Bu malvagio | 230\nMajub | 280\nGoku fine serie | 230\nGoku Super Saiyan | 260\nGoku fine Super Saiyan | 280\nVegeta Super Saiyan | 260\nVegeta GT | 230\nTrunks (spada) Super Saiyan | 240\nTrunks (armatura) Super Saiyan | 260\nGohan ragazzo Super Saiyan | 240\nGohan adulto Super Saiyan | 250\nGohan del futuro Super Saiyan | 240\nGotenks Super Saiyan | 280\nBroly | 270\nRadish Oozaru | 200\nNappa Oozaru | 220\nTarles Oozaru | 240\nFascia Oozaru | 200\nGoku bambino Oozaru | 200\nVegeta Oozaru | 270\nBardak Oozaru | 280\nRe Vegeta Oozaru | 260\nSuper C13 | 400\nGoku GT Super Saiyan | 340\nBardak | 360\nGogeta Super Saiyan 4 | 450\nOmega Shenron | 420\nSyn Shenron | 370\nGoku fine Super Saiyan 2 | 330\nGoku fine Super Saiyan 3 | 390\nGoku GT Super Saiyan 3 | 370\nGoku Super Saiyan 4 | 430\nVegeta Super Saiyan 4 | 420\nSuper Vegeta | 310\nVegeta Super Saiyan 2 | 330\nMajin Vegeta | 350\nSuper Trunks | 310\nGohan ragazzo Super Saiyan 2 | 370\nGohan adulto Super Saiyan 2 | 310\nGohan supremo | 390\nGotenks Super Saiyan 3 | 380\nVegeth | 380\nSuper Vegeth | 440\nSuper Gogeta | 440\nBroly Super Saiyan | 350\nBroly Super Saiyan leggendario | 420\nFreezer massima potenza | 310\nCooler forma finale | 350\nMeta-Cooler | 340\nCell perfetto | 340\nSuper Cell perfetto | 390\nBojack massima potenza | 320\nSuper Janemba | 410\nSuper Bu | 370\nSuper Bu (Gotenks) | 390\nSuper Bu (Gohan) | 420\nKid Bu | 400\nSuper C17 | 390\nBaby Vegeta | 340\nSuper Baby 2 | 400\nBaby Oozaru dorato | 380";
+const IMG={"Mister Satan": "hercule", "Fascia": "fasha", "Nam": "nam", "Arale": "arale", "Devilman": "devilman", "Sauzer": "salza", "Kiki": "chi-chi", "Nonno Gohan": "grandpa-gohan", "Genio delle Tartarughe": "master-roshi", "Yajirobei": "yajirobe", "Riff": "chiaotzu", "Yamcha": "yamcha", "Videl": "videl", "Great Saiyaman 2": "great-saiyaman-2", "Saibaman": "saibaman", "Soldato di Freezer": "frieza-soldier", "Babidi": "babidi", "Spopovich": "spopovich", "Kyui": "cui", "Guldo": "guldo", "Pilaf Robot": "pilaf-machine", "Pilaf Robot combinato": "pilaf-machine-fusion", "Tao Pai Pai": "general-tao", "Tao Pai Pai Cyborg": "cyborg-tao", "Generale Blue": "general-blue", "Gohan bambino": "kid-gohan", "Goku bambino": "kid-goku", "Pan": "pan", "Radish": "raditz", "Dodoria": "dodoria", "Piccolo Daimao": "demon-king-piccolo", "Goten": "goten", "Trunks bambino": "kid-trunks", "Crilin": "krillin", "Garlic Junior": "garlic-jr", "Ub bambino": "uub", "Dottor Gelo (C20)": "dr-gero", "Nappa": "nappa", "Recom": "recoome", "C13": "android-13", "Nail": "nail", "Tensing": "tien", "Tarles": "turles", "Dabura": "dabura", "C16": "android-16", "Re Vegeta": "king-vegeta", "Genio massima potenza": "max-power-master-roshi", "Junior (prima saga)": "piccolo-early", "Vegeta (saga Saiyan)": "vegeta-scouter", "Goku (prima saga)": "goku-early", "Goku (saga Namecc)": "goku-mid", "Barter": "burter", "Jeeth": "jeice", "Capitano Ginew": "captain-ginyu", "Zarbon": "zarbon", "Zarbon trasformato": "zarbon-post-transformation", "C19": "android-19", "Dottor Willow": "dr-wheelo", "Super Garlic Junior": "super-garlic-jr", "Lord Slug": "slug", "Zangya": "zangya", "Tapion": "tapion", "Great Saiyaman": "great-saiyaman", "Kaiohshin": "supreme-kai", "Kaiohshin Kibith": "kibito-kai", "Freezer prima forma": "1st-form-frieza", "Freezer seconda forma": "2nd-form-frieza", "Freezer terza forma": "3rd-form-frieza", "Cell prima forma": "1st-form-cell", "Cell Junior": "cell-jr", "Vegeta": "vegeta", "Trunks (spada)": "trunks-sword", "Trunks (armatura)": "trunks", "Gohan ragazzo": "teen-gohan", "Gohan adulto": "gohan", "Gohan del futuro": "future-gohan", "Goten Super Saiyan": "super-saiyan-goten", "Trunks bambino Super Saiyan": "super-saiyan-kid-trunks", "Gotenks": "gotenks", "Goku GT": "goku-gt", "Re Cold": "king-cold", "C17": "android-17", "Nuova Shenron": "nuova-shenron", "Janemba": "janemba", "C18": "android-18", "Bojack": "bojack", "Hildegarn": "hirudegarn", "Junior": "piccolo-end", "Paikuhan": "pikkon", "Cooler": "cooler", "Lord Slug gigante": "giant-slug", "Freezer forma finale": "final-form-frieza", "Freezer Cyborg": "mecha-frieza", "Cell seconda forma": "2nd-form-cell", "Majin Bu": "majin-buu", "Majin Bu malvagio": "majin-buu-pure-evil", "Majub": "majuub", "Goku fine serie": "goku-end", "Goku Super Saiyan": "super-saiyan-goku-mid", "Goku fine Super Saiyan": "super-saiyan-goku-end", "Vegeta Super Saiyan": "super-saiyan-vegeta", "Trunks (spada) Super Saiyan": "super-saiyan-trunks-sword", "Trunks (armatura) Super Saiyan": "super-saiyan-trunks", "Gohan ragazzo Super Saiyan": "super-saiyan-teen-gohan", "Gohan adulto Super Saiyan": "super-saiyan-gohan", "Gohan del futuro Super Saiyan": "super-saiyan-future-gohan", "Gotenks Super Saiyan": "super-saiyan-gotenks", "Broly": "broly", "Radish Oozaru": "great-ape-raditz", "Nappa Oozaru": "great-ape-nappa", "Tarles Oozaru": "great-ape-turles", "Fascia Oozaru": "great-ape-fasha", "Goku bambino Oozaru": "great-ape", "Vegeta Oozaru": "great-ape-vegeta", "Bardak Oozaru": "great-ape-bardock", "Re Vegeta Oozaru": "great-ape-king-vegeta", "Super C13": "fusion-android-13", "Goku GT Super Saiyan": "super-saiyan-goku-gt", "Bardak": "bardock", "Gogeta Super Saiyan 4": "super-saiyan-4-gogeta-gt", "Omega Shenron": "omega-shenron", "Syn Shenron": "syn-shenron", "Goku fine Super Saiyan 2": "super-saiyan-2-goku-end", "Goku fine Super Saiyan 3": "super-saiyan-3-goku-end", "Goku GT Super Saiyan 3": "super-saiyan-3-goku-gt", "Goku Super Saiyan 4": "super-saiyan-4-goku-gt", "Vegeta Super Saiyan 4": "super-saiyan-4-vegeta-second-form", "Super Vegeta": "super-vegeta", "Vegeta fine Super Saiyan 2": "super-saiyan-2-vegeta-second-form", "Majin Vegeta": "majin-vegeta-end", "Super Trunks": "super-trunks", "Gohan ragazzo Super Saiyan 2": "super-saiyan-2-teen-gohan", "Gohan adulto Super Saiyan 2": "super-saiyan-2-gohan", "Gohan supremo": "ultimate-gohan", "Gotenks Super Saiyan 3": "super-saiyan-3-gotenks", "Vegeth": "vegito", "Super Vegeth": "super-vegito", "Super Gogeta": "super-gogeta", "Broly Super Saiyan": "super-saiyan-broly", "Broly Super Saiyan leggendario": "legendary-super-saiyan-broly", "Freezer massima potenza": "full-power-frieza", "Cooler forma finale": "final-form-cooler", "Meta-Cooler": "meta-cooler", "Cell perfetto": "perfect-form-cell", "Super Cell perfetto": "perfect-cell", "Bojack massima potenza": "full-power-bojack", "Super Janemba": "super-janemba", "Super Bu": "super-buu", "Super Bu (Gotenks)": "super-buu-gotenks-absorbed", "Super Bu (Gohan)": "super-buu-gohan-absorbed", "Kid Bu": "kid-buu", "Super C17": "super-17", "Baby Vegeta": "baby-vegeta", "Super Baby 2": "super-baby-2", "Baby Oozaru dorato": "great-ape-baby", "Appule": "appule", "Tamburello": "tambourine", "C8": "android-8", "Vegeta fine serie": "vegeta-second-form", "Vegeta fine Super Saiyan": "super-saiyan-vegeta-second-form", "Super Baby 1": "super-baby-1"};
+const OLD_ROSTER=1896328501;
+const ROSTER="Babidi | 10\nFascia | 10\nSoldato di Freezer | 10\nAppule | 20\nKiki | 20\nMister Satan | 20\nSaibaman | 20\nVidel | 20\nGuldo | 30\nNam | 30\nPilaf Robot | 30\nRiff | 30\nYajirobei | 30\nGreat Saiyaman 2 | 40\nKyui | 40\nNonno Gohan | 40\nSpopovich | 40\nGenerale Blue | 50\nGenio delle Tartarughe | 50\nGoku bambino | 50\nTamburello | 50\nTao Pai Pai | 50\nGarlic Junior | 60\nGohan bambino | 60\nPan | 60\nPilaf Robot combinato | 60\nYamcha | 60\nC8 | 70\nPiccolo Daimao | 70\nTao Pai Pai Cyborg | 70\nDodoria | 80\nGoten | 80\nRadish | 80\nSauzer | 80\nTrunks bambino | 80\nArale | 90\nCrilin | 90\nDevilman | 90\nDottor Gelo (C20) | 90\nNappa | 90\nUb bambino | 90\nGenio massima potenza | 100\nJunior (prima saga) | 100\nTarles | 100\nZarbon | 100\nBarter | 110\nC19 | 110\nGoku (prima saga) | 110\nJeeth | 110\nFreezer prima forma | 120\nGreat Saiyaman | 120\nRe Vegeta | 120\nKaiohshin | 130\nNail | 130\nRecom | 130\nVegeta (saga Saiyan) | 130\nZangya | 130\nCapitano Ginew | 140\nTensing | 140\nFreezer seconda forma | 150\nGoku (saga Namecc) | 150\nLord Slug | 150\nZarbon trasformato | 150\nC13 | 160\nCell prima forma | 160\nGohan del futuro | 160\nGohan ragazzo | 160\nSuper Garlic Junior | 160\nTapion | 160\nTrunks (spada) | 160\nDottor Willow | 170\nFreezer terza forma | 170\nGohan adulto | 170\nGoten Super Saiyan | 170\nTrunks (armatura) | 170\nTrunks bambino Super Saiyan | 170\nVegeta | 170\nC16 | 180\nCell Junior | 180\nKaiohshin Kibith | 180\nDabura | 190\nGoku GT | 190\nGotenks | 190\nRe Cold | 190\nC18 | 200\nFascia Oozaru | 200\nGoku bambino Oozaru | 200\nRadish Oozaru | 200\nCell seconda forma | 210\nJunior | 210\nBojack | 220\nC17 | 220\nNappa Oozaru | 220\nNuova Shenron | 220\nFreezer forma finale | 230\nGoku fine serie | 230\nLord Slug gigante | 230\nMajin Bu malvagio | 230\nVegeta fine serie | 230\nCooler | 240\nGohan del futuro Super Saiyan | 240\nGohan ragazzo Super Saiyan | 240\nJanemba | 240\nTarles Oozaru | 240\nTrunks (spada) Super Saiyan | 240\nGohan adulto Super Saiyan | 250\nHildegarn | 250\nFreezer Cyborg | 260\nGoku Super Saiyan | 260\nMajin Bu | 260\nRe Vegeta Oozaru | 260\nTrunks (armatura) Super Saiyan | 260\nVegeta Super Saiyan | 260\nBroly | 270\nPaikuhan | 270\nVegeta Oozaru | 270\nBardak Oozaru | 280\nGoku fine Super Saiyan | 280\nGotenks Super Saiyan | 280\nMajub | 280\nVegeta fine Super Saiyan | 280\nFreezer massima potenza | 310\nGohan adulto Super Saiyan 2 | 310\nSuper Trunks | 310\nSuper Vegeta | 310\nBojack massima potenza | 320\nGoku fine Super Saiyan 2 | 330\nVegeta fine Super Saiyan 2 | 330\nBaby Vegeta | 340\nCell perfetto | 340\nGoku GT Super Saiyan | 340\nMeta-Cooler | 340\nBroly Super Saiyan | 350\nCooler forma finale | 350\nMajin Vegeta | 350\nBardak | 360\nGohan ragazzo Super Saiyan 2 | 370\nGoku GT Super Saiyan 3 | 370\nSuper Baby 1 | 370\nSuper Bu | 370\nSyn Shenron | 370\nBaby Oozaru dorato | 380\nGotenks Super Saiyan 3 | 380\nVegeth | 380\nGohan supremo | 390\nGoku fine Super Saiyan 3 | 390\nSuper Bu (Gotenks) | 390\nSuper C17 | 390\nSuper Cell perfetto | 390\nKid Bu | 400\nSuper Baby 2 | 400\nSuper C13 | 400\nSuper Janemba | 410\nBroly Super Saiyan leggendario | 420\nOmega Shenron | 420\nSuper Bu (Gohan) | 420\nVegeta Super Saiyan 4 | 420\nGoku Super Saiyan 4 | 430\nSuper Gogeta | 440\nSuper Vegeth | 440\nGogeta Super Saiyan 4 | 450";
 /* ===== Motore: regole pure, nessun accesso alla pagina ===== */
 const TIERS=['0-90','100-190','200-290','300 in su'];
 const tierOf=p=>p<100?0:p<200?1:p<300?2:3;
@@ -389,6 +409,31 @@ const FRESH=()=>({names:['Giocatore 1','Giocatore 2','Giocatore 3','Giocatore 4'
 let S=FRESH(),hist=[],opening=false,armed=null,home=true;
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.names)S={...S,...x,rules:{...S.rules,...x.rules},view:{...S.view,...x.view}}}catch(e){}
 if(S.game)home=false;
+/* chi aveva la prima lista di serie, mai modificata, passa a quella corretta */
+{let h=0;for(const c of S.roster.trim())h=(h*31+c.codePointAt(0))|0;if(h===OLD_ROSTER)S.roster=ROSTER}
+/* ---------- immagini: lette da una cartella del PC e tenute solo in questo browser ---------- */
+const PICS={};
+const slugOf=n=>n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+/* "goku-early.png", "goku-early_YzWc.png" e "goku-early (1).png" valgono tutti goku-early */
+const fileSlug=f=>{const x=f.replace(/\.[^.]+$/,'').toLowerCase();return (x.match(/^[a-z0-9-]+(?=$|_| ?\()/)||[slugOf(x)])[0]};
+const picOf=n=>PICS[slugOf(n)]||PICS[IMG[n]]||'';
+const pic=n=>{const u=picOf(n);return u?`<img class="pic" src="${u}" alt="" decoding="sync" draggable="false">`:''};
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('fantateam',1);r.onupgradeneeded=()=>r.result.createObjectStore('pics');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+function setPics(entries){Object.keys(PICS).forEach(k=>{URL.revokeObjectURL(PICS[k]);delete PICS[k]});entries.forEach(([k,v])=>PICS[k]=URL.createObjectURL(v))}
+async function storePics(entries){const db=await idb();await new Promise((ok,no)=>{const t=db.transaction('pics','readwrite'),s=t.objectStore('pics');s.clear();entries.forEach(([k,v])=>s.put(v,k));t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)});db.close()}
+async function loadPics(){try{const db=await idb(),s=db.transaction('pics').objectStore('pics'),q=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+  const [k,v]=await Promise.all([q(s.getAllKeys()),q(s.getAll())]);db.close();if(k.length){setPics(k.map((x,i)=>[x,v[i]]));render()}}catch(e){}}
+function picStatus(){const l=parseRoster(S.roster).list,no=l.filter(c=>!picOf(c.n)).map(c=>c.n);
+  return no.length===l.length?'Nessuna immagine caricata: si vedono solo i nomi.':`${l.length-no.length} personaggi su ${l.length} hanno l'immagine.${no.length?' Mancano: '+no.slice(0,12).join(', ')+(no.length>12?` e altri ${no.length-12}`:'')+'.':''}`}
+async function importPics(files){
+  const l=parseRoster(S.roster).list,want=new Set(l.flatMap(c=>[slugOf(c.n),IMG[c.n]])),m=new Map();
+  [...files].forEach(f=>{if(!/\.(png|jpe?g|webp|gif)$/i.test(f.name))return;const k=fileSlug(f.name);if(want.has(k)&&!m.has(k))m.set(k,f)});
+  if(!m.size){toast('In questa cartella non ci sono immagini dei personaggi.');return}
+  /* copia in memoria: i file della cartella potrebbero essere spostati dopo */
+  const e=await Promise.all([...m].map(async([k,f])=>[k,new Blob([await f.arrayBuffer()],{type:f.type})]));
+  setPics(e);render();$('#picMsg').textContent=picStatus();
+  try{await storePics(e);toast(`${e.length} immagini caricate.`)}catch(x){toast('Immagini caricate, ma il browser non le ricorda: andranno ricaricate alla prossima apertura.')}
+}
 let saveWarn=false;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!saveWarn){saveWarn=true;toast('Il browser non salva la partita: non ricaricare la pagina.')}}}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3200)}
@@ -416,8 +461,8 @@ function panel(i){
   const g=G(),p=g.players[i],st=standings(g).find(x=>x.i===i),m=['fight','result'].includes(g.phase)?curMatch(g):null,s=m?m.p.indexOf(i):-1;
   let rows;
   if(s>=0)rows=m.teams[s].map((c,k)=>{const d=isDead(m,s,k),n=killsOf(m,s,k);
-    return `<li class="${d?'dead':g.phase==='fight'&&m.active[s]===k?'act':''}"><span>${esc(c.n)}</span><span class="v">${n?`${n} KO`:''}</span></li>`}).join('');
-  else rows=[0,1,2,3,4].map(k=>{const c=p.team[k];return c?`<li><span>${esc(c.n)}</span><span class="v">${c.paid}</span></li>`:`<li class="empty"><span>${k+1}</span></li>`}).join('');
+    return `<li class="${d?'dead':g.phase==='fight'&&m.active[s]===k?'act':''}"><span class="cn">${pic(c.n)}<span>${esc(c.n)}</span></span><span class="v">${n?`${n} KO`:''}</span></li>`}).join('');
+  else rows=[0,1,2,3,4].map(k=>{const c=p.team[k];return c?`<li><span class="cn">${pic(c.n)}<span>${esc(c.n)}</span></span><span class="v">${c.paid}</span></li>`:`<li class="empty"><span>${k+1}</span></li>`}).join('');
   return `<section class="pl p${i}${onStage(g).includes(i)?' on':''}">${S.view.cams?'<div class="cam">Webcam</div>':''}
     <div class="plate"><span class="nm">${esc(p.name)}</span>${g.matches.length?`<span class="pt">${st.pts} <small>${st.pts===1?'punto':'punti'}</small></span>`:'<span></span>'}
       <span class="coin">${p.money}</span></div><ol class="roster">${rows}</ol></section>`;
@@ -432,7 +477,7 @@ V.draft=g=>{const i=draftPlayer(g),c=g.decks[g.turn][g.cardI],res=reserve(g),p=g
   const t=`${nm(i)}, scheda ${g.cardI+1} di 5`;
   if(!g.open)return [t,`<button type="button" class="cover rays t2" data-act="open" data-main><span>Apri la scheda ${g.cardI+1}</span><small>${nm(i)} ha ${p.money} danari</small></button>`];
   return [t,`<div class="cards${opening?' opening':''}">${c.map((x,k)=>{const ok=canBuy(g,x);
-    return `<button type="button" class="card rays t${tierOf(x.p)}" data-act="buy" data-i="${k}" ${ok?'':'disabled'}><span class="nm${long(x.n)}">${esc(x.n)}</span>${ok?'':`<span class="why">${x.p>p.money?'Non bastano i danari':'Resteresti senza danari'}</span>`}<span class="pr"><span class="coin">${x.p}</span></span></button>`}).join('')}</div>
+    return `<button type="button" class="card rays t${tierOf(x.p)}" data-act="buy" data-i="${k}" ${ok?'':'disabled'}>${pic(x.n)}<span class="nm${long(x.n)}">${esc(x.n)}</span>${ok?'':`<span class="why">${x.p>p.money?'Non bastano i danari':'Resteresti senza danari'}</span>`}<span class="pr"><span class="coin">${x.p}</span></span></button>`}).join('')}</div>
   <div class="foot"><p>${g.cardI<4?`Puoi spendere al massimo ${p.money-res}: servono ${res} danari per completare la squadra.`:'Ultima scheda: quello che avanza resta per il mercato.'}</p></div>`]};
 const matchTitle=g=>`Turno ${curMatch(g).r+1}, sfida ${g.mi%2+1} di 2`;
 V.prep=g=>{const m=curMatch(g),ready=prepReady(g);
@@ -444,7 +489,7 @@ V.prep=g=>{const m=curMatch(g),ready=prepReady(g);
   return [matchTitle(g),`<p>Clicca i nomi nell'ordine in cui scendono in campo.</p><div class="two">${ord(0)}${ord(1)}</div><div class="two">${m.bets.map(bet).join('')}</div>
   <div class="foot"><p>Uccide: ${g.rules.kill} danari per ogni uccisione. Muore a zero: ${g.rules.dead} danari se muore senza uccidere nessuno.</p>${b('fight',ready?'Inizia lo scontro':'Completa gli ordini',{c:'go',off:!ready,d:'data-main'})}</div>`]};
 V.fight=g=>{const m=curMatch(g),big=!S.view.game;
-  const ko=s=>{const c=m.teams[s][m.active[s]];return `<button type="button" class="ko c${m.p[s]}" data-act="ko" data-s="${s}"><span class="who">${nm(m.p[s])}, ${alive(m,s)} in vita</span><span class="nm rays t${tierOf(c.p)}">${esc(c.n)}</span><span class="do">Elimina ${esc(m.teams[1-s][m.active[1-s]].n)}</span></button>`};
+  const ko=s=>{const c=m.teams[s][m.active[s]];return `<button type="button" class="ko c${m.p[s]}" data-act="ko" data-s="${s}"><span class="who">${nm(m.p[s])}, ${alive(m,s)} in vita</span><span class="nm rays t${tierOf(c.p)}">${pic(c.n)}<span>${esc(c.n)}</span></span><span class="do">Elimina ${esc(m.teams[1-s][m.active[1-s]].n)}</span></button>`};
   const ben=s=>`<div>${m.teams[s].map((c,i)=>isDead(m,s,i)||m.active[s]===i?'':b('sw',esc(c.n),{d:`data-s="${s}" data-i="${i}" title="Fai entrare ${esc(c.n)}"`})).join('')}${b('solo','Muore da solo',{c:'solo',d:`data-s="${s}" title="Il personaggio in campo muore senza essere ucciso"`})}</div>`;
   return [matchTitle(g),`${big?'':'<div class="gamebox" data-raw>Spazio per il gioco<br>1046 × 584</div>'}<div class="board fight${big?' big':''}"><div class="duel">${ko(0)}${ko(1)}</div><div class="bench">${ben(0)}${ben(1)}</div></div>`,true]};
 V.result=g=>{const m=curMatch(g),w=m.w;
@@ -457,7 +502,7 @@ V.result=g=>{const m=curMatch(g),w=m.w;
   <div class="foot"><p>Per correggere un errore usa Annulla in alto a destra.</p>${b('next',nxt,{c:'go',d:'data-main'})}</div>`]};
 V.market=g=>{const k=g.market,t=`Mercato dopo il turno ${g.matches[g.mi-1].r+1}`;
   if(!g.open)return [t,`<button type="button" class="cover rays t2" data-act="open" data-main><span>Apri il mercato</span><small>Una scheda uguale per tutti, un cambio a testa</small></button>`];
-  const cards=`<div class="cards${opening?' opening':''}">${k.card.map(c=>`<div class="card rays t${tierOf(c.p)}"><span class="nm${long(c.n)}">${esc(c.n)}</span><span class="pr"><span class="coin">${c.p}</span></span></div>`).join('')}</div>`;
+  const cards=`<div class="cards${opening?' opening':''}">${k.card.map(c=>`<div class="card rays t${tierOf(c.p)}">${pic(c.n)}<span class="nm${long(c.n)}">${esc(c.n)}</span><span class="pr"><span class="coin">${c.p}</span></span></div>`).join('')}</div>`;
   if(k.auction){const a=k.auction,c=k.card[a.ci],mb=minBid(g),r=g.rules.raise;
     return [`Asta per ${esc(c.n)}`,`<div class="score rays t${tierOf(c.p)}" style="grid-template-columns:1fr"><span class="price"><span class="coin">${a.price}</span></span><span style="font-size:28px;font-weight:700">${a.lead===null?'Prezzo di partenza, nessuna offerta':`Offerta di ${nm(a.lead)}`}</span></div>
     <div class="auc">${a.who.map(i=>{const out=a.out.includes(i),L=a.lead===i;return `<div class="box c${i}${L?' lead':''}${out?' gone':''}"><header><h3>${nm(i)}</h3></header><div class="in"><span>Può arrivare a ${coin(budget(g,i))}</span>${out?'<b>Si è ritirato</b>':L?'<b>In testa</b>':`${b('bid',`Offre ${mb}`,{d:`data-p="${i}" data-v="${mb}"`,off:!canBid(g,i,mb)})}${b('bid',`Offre ${mb+r*4}`,{d:`data-p="${i}" data-v="${mb+r*4}"`,off:!canBid(g,i,mb+r*4)})}${b('leave','Si ritira',{d:`data-p="${i}"`})}`}</div></div>`}).join('')}</div>
@@ -520,6 +565,8 @@ const ACT={
   /* finestra impostazioni */
   close:()=>$('#dlg').close(),
   rosterReset:()=>{$('#ro').value=ROSTER;checkRoster()},
+  picsPick:()=>$('#picDir').click(),
+  picsClear:async()=>{setPics([]);render();$('#picMsg').textContent=picStatus();try{await storePics([])}catch(e){}},
   rulesReset:()=>{S.rules=clone(DEFAULT_RULES);save();openSet()}
 };
 const CH={
@@ -544,13 +591,14 @@ function openSet(){
   ${home?'':`<section><h3>Giocatori</h3><div class="g">${S.names.map((n,i)=>`<input type="text" maxlength="18" value="${esc(n)}" data-ch="name" data-i="${i}" aria-label="Nome del giocatore ${i+1}">`).join('')}</div></section>`}
   <section><h3>Schermo e suoni</h3>${ck('cams','Spazi per le webcam','Quattro spazi da 392 × 217 sopra le squadre. Se li spegni, i nomi si ingrandiscono.')}${ck('game','Spazio per il gioco durante gli scontri','Un riquadro 16:9 al centro su cui mettere in OBS la cattura di Dragon Ball.')}${ck('chroma','Sfondo verde','Sfondo e spazi diventano verdi, da rendere trasparenti in OBS con Chroma Key.')}${ck('sound','Suoni','Acquisti, eliminazioni e inizio scontro.')}</section>
   <section><h3>Regole</h3><p class="note">Le modifiche valgono dalla prossima partita.</p><div class="g" style="margin-top:8px">${num('money','Danari iniziali')}${num('kill','Scommessa: per uccisione')}${num('dead','Scommessa: muore a zero')}${num('sell','Recupero alla cessione (%)')}${num('raise','Rilancio minimo all\'asta')}${pr('p5','Punti: squadra intatta')}${pr('p2','Punti: da 2 a 4 superstiti')}${pr('p1','Punti: 1 superstite')}</div><div class="row">${b('rulesReset','Ripristina le regole')}</div></section>
+  <section><h3>Immagini dei personaggi</h3><p class="note">Scegli la cartella con le immagini, per esempio quella salvata insieme alla pagina di TierMaker. Restano in questo browser e non vengono inviate da nessuna parte. Per un personaggio aggiunto da te, chiama il file come il personaggio.</p><input type="file" id="picDir" webkitdirectory multiple hidden><div class="row">${b('picsPick','Scegli la cartella')}${b('picsClear','Togli le immagini')}</div><p id="picMsg" class="note" style="margin-top:8px" aria-live="polite">${esc(picStatus())}</p></section>
   <section><h3>Personaggi</h3><p class="note">Uno per riga: nome, barra verticale, prezzo. Valgono dalla prossima partita. Ogni scheda pesca un personaggio per fascia: ${TIERS.join(', ')}.</p><textarea id="ro" spellcheck="false" aria-label="Lista personaggi" style="margin-top:8px">${esc(S.roster)}</textarea><p id="roMsg" class="note" aria-live="polite"></p><div class="row">${b('rosterReset','Ripristina la lista')}</div></section>
   <section><h3>Tasti rapidi</h3><p>Spazio: pulsante giallo o apri scheda. Freccia sinistra o destra: il personaggio di quel lato elimina l'altro. Z: annulla. S: impostazioni. F: schermo intero.</p></section>
   ${home?'':`<section><h3>Partita</h3><div class="row">${b('new','Torna alla schermata iniziale')}</div><p class="note" style="margin-top:6px">La partita in corso resta salvata finché non ne inizi un'altra.</p></section>`}</div>`;
   if(!$('#dlg').open)$('#dlg').showModal();checkRoster();
 }
 document.addEventListener('click',e=>{const x=e.target.closest('[data-act]');if(x&&!x.disabled&&ACT[x.dataset.act])ACT[x.dataset.act](x.dataset)});
-document.addEventListener('change',e=>{const d=e.target.dataset;if(d&&CH[d.ch])CH[d.ch](e.target,d)});
+document.addEventListener('change',e=>{if(e.target.id==='picDir'){importPics([...e.target.files]);e.target.value='';return}const d=e.target.dataset;if(d&&CH[d.ch])CH[d.ch](e.target,d)});
 document.addEventListener('input',e=>{if(e.target.id==='ro')checkRoster();else if(home&&e.target.dataset.ch==='name'){S.names[+e.target.dataset.i]=e.target.value;save()}});
 document.addEventListener('submit',e=>{e.preventDefault();
   /* una partita in corso si sostituisce solo con un secondo clic */
@@ -566,7 +614,7 @@ document.addEventListener('keydown',e=>{
   else if(G().phase==='fight'&&(k==='arrowleft'||k==='arrowright')){e.preventDefault();ACT.ko({s:k==='arrowleft'?0:1})}
 });
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`}
-addEventListener('resize',fit);fit();render();
+addEventListener('resize',fit);fit();render();loadPics();
 
 </script>
 </body>
